@@ -1,3 +1,4 @@
 package src.gui;
 
-public interface Model {}
+public interface Model {
+}

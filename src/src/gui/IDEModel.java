@@ -17,8 +17,8 @@ public class IDEModel implements Model {
         List<Object[]> data = new ArrayList<>();
 
         String sql = "SELECT sp.id, sp.product_name, sp.developer," +
-                "i.supported_language, i.support_plugins" +
-                "FROM software_product sp" +
+                "i.supported_language, i.support_plugins " +
+                "FROM software_product sp " +
                 "JOIN ide i ON sp.id = i.product_id";
 
         try (Statement st = connection.createStatement();
@@ -73,7 +73,8 @@ public class IDEModel implements Model {
             keys.next();
             int productId = keys.getInt(1);
 
-            String ideSql = "INSERT INTO ide VALUES (?, ?, ?)";
+            String ideSql = "INSERT INTO ide (product_id, supported_language, support_plugins) " +
+                    "VALUES (?, ?, ?)";
 
             PreparedStatement ps2 =
                     connection.prepareStatement(ideSql);

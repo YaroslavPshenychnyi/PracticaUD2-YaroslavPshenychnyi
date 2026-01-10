@@ -1,11 +1,13 @@
 package src.gui;
 
+import src.gui.forms.FrameworkForm;
+
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FrameworkModel implements Model {
+public class FrameworkModel extends Model<FrameworkModel> {
 
     private Connection connection;
 
@@ -17,8 +19,8 @@ public class FrameworkModel implements Model {
         List<Object[]> data = new ArrayList<>();
 
         String sql = "SELECT sp.id, sp.product_name, sp.developer," +
-                "f.support_language, f.current_version" +
-                "FROM software_product sp" +
+                "f.support_language, f.current_version " +
+                "FROM software_product sp " +
                 "JOIN framework f ON sp.id = f.product_id";
 
         try (Statement st = connection.createStatement();

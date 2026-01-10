@@ -1,6 +1,7 @@
 package src.gui;
 
-import javax.swing.*;
+import src.gui.forms.IDEForm;
+
 import javax.swing.table.DefaultTableModel;
 import java.sql.*;
 
@@ -22,8 +23,8 @@ public class IDEController extends Controller<IDEModel, IDEForm> {
         }
     }
 
-    @Override
-    protected void initController() {
+
+    private void initController() {
 
         getView().getCreateButton().addActionListener(e -> {
             getModel().insertIDE(
@@ -46,6 +47,14 @@ public class IDEController extends Controller<IDEModel, IDEForm> {
                 getModel().deleteIDE(id);
                 loadTable();
             }
+        });
+
+        getView().getFrameworkRadioButton().addActionListener(e -> {
+
+        });
+
+        getView().getDevOpsRadioButton().addActionListener(e -> {
+
         });
     }
 }

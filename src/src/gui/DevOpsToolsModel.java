@@ -17,8 +17,8 @@ public class DevOpsToolsModel implements Model {
         List<Object[]> data = new ArrayList<>();
 
         String sql = "SELECT sp.id, sp.product_name, sp.developer," +
-                "d.categoria, d.cloud_based" +
-                "FROM software_product sp" +
+                "d.categoria, d.cloud_based " +
+                "FROM software_product sp " +
                 "JOIN devops_tool d ON sp.id = d.product_id";
 
         try (Statement st = connection.createStatement();

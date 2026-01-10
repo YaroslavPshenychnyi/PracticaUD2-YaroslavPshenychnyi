@@ -1,15 +1,9 @@
 package src.gui;
 
-import src.ObjectSerializer;
-import src.Util;
-import src.products.Framework;
-import src.products.IDE;
-import src.products.SoftwareProduct;
+import src.gui.forms.FrameworkForm;
 
-import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.sql.Connection;
-import java.util.ArrayList;
 
 public class FrameworkController
         extends Controller<FrameworkModel, FrameworkForm> {
@@ -30,8 +24,7 @@ public class FrameworkController
         }
     }
 
-    @Override
-    protected void initController() {
+    private void initController() {
 
         getView().getCreateButton().addActionListener(e -> {
             getModel().insertFramework(
