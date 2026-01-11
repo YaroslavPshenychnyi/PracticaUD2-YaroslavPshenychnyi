@@ -15,7 +15,8 @@ public abstract class Controller<M extends Model, V extends View> {
     public Controller(M model, V view) {
         this.model = model;
         this.view = view;
-        childs = new ArrayList<>();
+        this.parent = null;
+        this.childs = new ArrayList<>();
     }
 
     public void addChild(Controller<?, ?> child) {

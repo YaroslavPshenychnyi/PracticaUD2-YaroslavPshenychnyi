@@ -1,12 +1,18 @@
 package src.gui.models;
 
 import src.gui.Model;
+import src.products.DevOpsTool;
+import src.products.Framework;
+import src.products.IDE;
 import src.products.SoftwareProduct;
 
 import java.util.ArrayList;
 
 public class MainModel implements Model {
-    private ArrayList<SoftwareProduct> products;
+    private ArrayList<SoftwareProduct> allProducts;
+    private ArrayList<IDE> allIDEs;
+    private ArrayList<Framework> allFrameworks;
+    private ArrayList<DevOpsTool> allDevOpsTools;
 
     public MainModel() {
         this.products = new ArrayList<SoftwareProduct>();

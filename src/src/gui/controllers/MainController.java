@@ -1,9 +1,7 @@
 package src.gui.controllers;
 
 import src.Util;
-import src.gui.Controller;
-import src.gui.Model;
-import src.gui.View;
+import src.gui.*;
 import src.gui.forms.MainForm;
 import src.gui.models.MainModel;
 import src.gui.views.MainView;
@@ -15,12 +13,12 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class MainController extends Controller<Model<String>, View<MainForm>> implements WindowListener {
+public class MainController extends Controller<MainModel, WrappedView<MainForm>> implements WindowListener {
 
     private Connection connection;
 
     public MainController() {
-        super(new Model<String>(new String("Hello")), new View);
+        super(new MainModel(), new WrappedView<MainForm>(new MainForm()));
 
         try {
             connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/software_db","root","");
