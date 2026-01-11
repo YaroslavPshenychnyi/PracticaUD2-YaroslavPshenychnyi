@@ -4,14 +4,12 @@ import com.github.lgooddatepicker.components.DatePicker;
 import src.app.SoftwareProduct;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 
 public class FrameworkForm {
 
     private JPanel mainPanel;
-
-    private JRadioButton ideRadioButton;
-    private JRadioButton frameworkRadioButton;
-    private JRadioButton devOpsRadioButton;
 
     private JTextField nameField;
     private JTextField developerField;
@@ -24,15 +22,26 @@ public class FrameworkForm {
     private JTextField currentVersionField;
 
     private JButton createButton;
-    private JButton importButton;
-    private JButton exportButton;
     private JButton deleteButton;
 
     private JTable table;
     private JSpinner proveedorID;
 
     public FrameworkForm() {
-        frameworkRadioButton.setSelected(true);
+        table.setModel(new DefaultTableModel(
+                new Object[]{"ID", "Name", "Developer", "Date", "Licence", "Size", "Description", "SupportedLanguage", "CurrentVersion", "SupplierID"},
+                0
+        ) {
+            //Solo para leer
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+
+        table.setPreferredScrollableViewportSize(new Dimension(600, 200));
+        table.setMinimumSize(new Dimension(600, 200));
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
     }
 
     public JPanel getMainPanel() {
@@ -50,14 +59,6 @@ public class FrameworkForm {
 
     public JButton getCreateButton() {
         return createButton;
-    }
-
-    public JButton getImportButton() {
-        return importButton;
-    }
-
-    public JButton getExportButton() {
-        return exportButton;
     }
 
     public JButton getDeleteButton() {
@@ -96,15 +97,4 @@ public class FrameworkForm {
         return currentVersionField;
     }
 
-    public JRadioButton getIdeRadioButton() {
-        return ideRadioButton;
-    }
-
-    public JRadioButton getFrameworkRadioButton() {
-        return frameworkRadioButton;
-    }
-
-    public JRadioButton getDevOpsRadioButton() {
-        return devOpsRadioButton;
-    }
 }

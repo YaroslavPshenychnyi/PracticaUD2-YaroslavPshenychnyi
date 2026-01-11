@@ -210,8 +210,7 @@ public class DB {
     public void deleteProveedor(int proveedorId) throws SQLException {
         connection.setAutoCommit(false);
         try {
-            // Удаляем продукты провайдера и связи с клиентами
-            String[] types = {"IDE", "FRAMEWORK", "DEVOPS"};
+            String[] types = {"IDE", "FRAMEWORK", "DEVOPS_TOOL"};
             for (String type : types) {
                 String deleteClienteProducto = "DELETE cp FROM cliente_producto cp " +
                         "JOIN " + type.toLowerCase() + " p ON cp.producto_id = p.id " +

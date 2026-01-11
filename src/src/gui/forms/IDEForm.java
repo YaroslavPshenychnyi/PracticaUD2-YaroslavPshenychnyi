@@ -10,9 +10,6 @@ import java.awt.*;
 public class IDEForm {
 
     private JPanel mainPanel;
-    private JRadioButton ideRadioButton;
-    private JRadioButton frameworkRadioButton;
-    private JRadioButton devOpsRadioButton;
 
     private JTextField nameField;
     private JTextField developerField;
@@ -25,8 +22,6 @@ public class IDEForm {
     private JCheckBox supportPluginsBox;
 
     private JButton createButton;
-    private JButton importButton;
-    private JButton exportButton;
     private JButton deleteButton;
 
     private JTable table;
@@ -34,7 +29,7 @@ public class IDEForm {
 
     public IDEForm() {
         table.setModel(new DefaultTableModel(
-                new Object[]{"Name", "Developer", "Date", "Licence", "Size", "Description"},
+                new Object[]{"ID", "Name", "Developer", "Date", "Licence", "Size", "Description", "SupportedLanguage", "SupportPlugins", "SupplierID"},
                 0
         ) {
             //Solo para leer
@@ -48,26 +43,10 @@ public class IDEForm {
         table.setMinimumSize(new Dimension(600, 200));
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        // Add table to bottom of form
-        //mainPanel.add(new JScrollPane(table), BorderLayout.SOUTH);
-
-        ideRadioButton.setSelected(true);
     }
 
     public JTable getTable() {
         return table;
-    }
-
-    public JRadioButton getIdeRadioButton() {
-        return ideRadioButton;
-    }
-
-    public JRadioButton getFrameworkRadioButton() {
-        return frameworkRadioButton;
-    }
-
-    public JRadioButton getDevOpsRadioButton() {
-        return devOpsRadioButton;
     }
 
     public JSpinner getProveedorID() {
@@ -114,13 +93,6 @@ public class IDEForm {
         return createButton;
     }
 
-    public JButton getImportButton() {
-        return importButton;
-    }
-
-    public JButton getExportButton() {
-        return exportButton;
-    }
 
     public JButton getDeleteButton() {
         return deleteButton;

@@ -19,7 +19,7 @@ public class FrameworkController
         loadTable();
     }
 
-    private void loadTable() {
+    public void loadTable() {
         DefaultTableModel tableModel =
                 (DefaultTableModel) getView().get().getTable().getModel();
         tableModel.setRowCount(0);
@@ -82,22 +82,6 @@ public class FrameworkController
                 }
                 loadTable();
             }
-        });
-
-        getView().get().getIdeRadioButton().addActionListener(e -> {
-//            MainController parent = (MainController) getParent();
-//            parent.removeChild(this);
-//            IDEController ideController = new IDEController(parent, getModel());
-//            ideController.initController();
-//            parent.addChild(ideController);
-        });
-
-        getView().get().getDevOpsRadioButton().addActionListener(e -> {
-//            MainController parent = (MainController) getParent();
-//            parent.removeChild(this);
-//            DevOpsToolsController devOpsToolsController = new DevOpsToolsController(parent, getModel());
-//            devOpsToolsController.initController();
-//            parent.addChild(devOpsToolsController);
         });
     }
 }

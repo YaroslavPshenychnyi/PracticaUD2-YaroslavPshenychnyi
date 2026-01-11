@@ -12,6 +12,12 @@ import java.sql.SQLException;
 
 public class MainController extends Controller<WrappedModel<Application>, WrappedView<MainForm>> implements WindowListener {
 
+    private IDEController ic;
+    private FrameworkController frc;
+    private DevOpsToolsController dc;
+    private ClientController cc;
+    private SupplierController sc;
+
     public MainController() {
         super(null, new WrappedModel<Application>(new Application()),
                 new WrappedView<MainForm>(new MainForm()));
@@ -22,23 +28,37 @@ public class MainController extends Controller<WrappedModel<Application>, Wrappe
     public void initController() {
         MainForm view = getView().get();
 
-        IDEController ic = new IDEController(this, getModel());
-        FrameworkController frc = new FrameworkController(this, getModel());
-        DevOpsToolsController dc = new DevOpsToolsController(this, getModel());
+        ic = new IDEController(this, getModel());
+        frc = new FrameworkController(this, getModel());
+        dc = new DevOpsToolsController(this, getModel());
+        cc = new ClientController(this, getModel());
+        sc = new SupplierController(this, getModel());
 
         ic.initController();
         frc.initController();
         dc.initController();
+        cc.initController();
+        sc.initController();
 
         view.getFrameworkContainer().add(frc.getView().get().getMainPanel(), BorderLayout.CENTER);
         view.getIdeContainer().add(ic.getView().get().getMainPanel(), BorderLayout.CENTER);
         view.getDevOpsContainer().add(dc.getView().get().getMainPanel(), BorderLayout.CENTER);
+        view.getSuppliersContainer().add(sc.getView().get().getMainPanel(), BorderLayout.CENTER);
+        view.getClientsContainer().add(cc.getView().get().getMainPanel(), BorderLayout.CENTER);
 
         addChild(ic);
         addChild(frc);
         addChild(dc);
+        addChild(sc);
+        addChild(cc);
 
         view.getWindow().setVisible(true);
+    }
+
+    public void refreshTables() {
+        ic.loadTable();
+        frc.loadTable();
+        dc.loadTable();
     }
 
     @Override

@@ -19,7 +19,7 @@ public class DevOpsToolsController
         loadTable();
     }
 
-    private void loadTable() {
+    public void loadTable() {
         DefaultTableModel tableModel =
                 (DefaultTableModel) getView().get().getTable().getModel();
         tableModel.setRowCount(0); // Очистка таблицы
@@ -81,24 +81,6 @@ public class DevOpsToolsController
                 }
                 loadTable();
             }
-        });
-
-        getView().get().getFrameworkRadioButton().addActionListener(e -> {
-//            MainController parent = (MainController) getParent();
-//            parent.removeChild(this);
-//            FrameworkController frameworkController = new FrameworkController(parent, getModel());
-//            frameworkController.initController();
-//            parent.addChild(frameworkController);
-//            parent.getView().get().setProductPanelToSet(frameworkController.getView().get().getMainPanel());
-        });
-
-        getView().get().getIdeRadioButton().addActionListener(e -> {
-//            MainController parent = (MainController) getParent();
-//            parent.removeChild(this);
-//            IDEController ideController = new IDEController(parent, getModel());
-//            ideController.initController();
-//            parent.addChild(ideController);
-//            parent.getView().get().setProductPanelToSet(ideController.getView().get().getMainPanel());
         });
     }
 }

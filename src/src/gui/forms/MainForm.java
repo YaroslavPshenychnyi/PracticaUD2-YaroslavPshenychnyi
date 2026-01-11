@@ -15,6 +15,8 @@ public class MainForm {
     private JPanel ideContainer;
     private JPanel frameworkContainer;
     private JPanel devOpsContainer;
+    private JPanel suppliersContainer;
+    private JPanel clientsContainer;
 
     private JFrame window;
 
@@ -35,6 +37,14 @@ public class MainForm {
 
     public JPanel getDevOpsContainer() {
         return devOpsContainer;
+    }
+
+    public JPanel getSuppliersContainer() {
+        return suppliersContainer;
+    }
+
+    public JPanel getClientsContainer() {
+        return clientsContainer;
     }
 
     public JFrame getWindow() {

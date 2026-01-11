@@ -18,7 +18,7 @@ public class IDEController extends Controller<WrappedModel<Application>, Wrapped
         loadTable();
     }
 
-    private void loadTable() {
+    public void loadTable() {
         DefaultTableModel tableModel =
                 (DefaultTableModel) getView().get().getTable().getModel();
         tableModel.setRowCount(0);
@@ -83,22 +83,5 @@ public class IDEController extends Controller<WrappedModel<Application>, Wrapped
             }
         });
 
-        getView().get().getFrameworkRadioButton().addActionListener(e -> {
-//            MainController parent = (MainController) getParent();
-//            parent.removeChild(this);
-//            FrameworkController frameworkController = new FrameworkController(parent, getModel());
-//            frameworkController.initController();
-//            parent.addChild(frameworkController);
-//            parent.getView().get().setProductPanelToSet(frameworkController.getView().get().getMainPanel());
-        });
-
-        getView().get().getDevOpsRadioButton().addActionListener(e -> {
-//            MainController parent = (MainController) getParent();
-//            parent.removeChild(this);
-//            DevOpsToolsController devOpsToolsController = new DevOpsToolsController(parent, getModel());
-//            devOpsToolsController.initController();
-//            parent.addChild(devOpsToolsController);
-//            parent.getView().get().setProductPanelToSet(devOpsToolsController.getView().get().getMainPanel());
-        });
     }
 }
