@@ -29,6 +29,7 @@ public class FrameworkController
                 (DefaultTableModel) getView().get().getTable().getModel();
         tableModel.setRowCount(0);
 
+        if(getModel().get() == null) return;
         try {
             ArrayList<Framework> frameworks = getModel().get().getAllFrameworks();
             if (frameworks != null) {
@@ -55,6 +56,7 @@ public class FrameworkController
 
     public void initController() {
         getView().get().getCreateButton().addActionListener(e -> {
+            if(getModel().get() == null) return;
             FrameworkForm f = getView().get();
             Framework fr = new Framework(
                     f.getNameField().getText(),
@@ -77,6 +79,7 @@ public class FrameworkController
         });
 
         getView().get().getDeleteButton().addActionListener(e -> {
+            if(getModel().get() == null) return;
             int row = getView().get().getTable().getSelectedRow();
             if (row >= 0) {
                 int id = (int) getView().get().getTable().getValueAt(row, 0);
@@ -93,6 +96,7 @@ public class FrameworkController
         model.addTableModelListener(new TableModelListener() {
             @Override
             public void tableChanged(TableModelEvent e) {
+                if(getModel().get() == null) return;
                 if (e.getType() != TableModelEvent.UPDATE) return;
 
                 int row = e.getFirstRow();

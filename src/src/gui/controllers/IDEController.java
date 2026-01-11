@@ -27,60 +27,50 @@ public class IDEController extends Controller<WrappedModel<Application>, Wrapped
         DefaultTableModel tableModel =
                 (DefaultTableModel) getView().get().getTable().getModel();
         tableModel.setRowCount(0);
-
-        try {
-            ArrayList<IDE> ides = getModel().get().getAllIDEs();
-            if (ides != null) {
-                for (IDE i : ides) {
-                    Object[] row = new Object[]{
-                            i.getId(),
-                            i.getProductName(),
-                            i.getDeveloper(),
-                            i.getLaunchDate(),
-                            i.getLicence(),
-                            i.getSizeMB(),
-                            i.getDescription(),
-                            i.getSupportedLanguage(),
-                            i.isSupportPlugins(),
-                            i.getProveedorId()
-                    };
-                    tableModel.addRow(row);
+        if (getModel().get() != null) {
+            try {
+                ArrayList<IDE> ides = getModel().get().getAllIDEs();
+                if (ides != null) {
+                    for (IDE i : ides) {
+                        Object[] row = new Object[]{
+                                i.getId(),
+                                i.getProductName(),
+                                i.getDeveloper(),
+                                i.getLaunchDate(),
+                                i.getLicence(),
+                                i.getSizeMB(),
+                                i.getDescription(),
+                                i.getSupportedLanguage(),
+                                i.isSupportPlugins(),
+                                i.getProveedorId()
+                        };
+                        tableModel.addRow(row);
+                    }
                 }
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
     }
 
     public void initController() {
         getView().get().getCreateButton().addActionListener(e -> {
-            IDEForm f = getView().get();
-            IDE i = new IDE(
-                    f.getNameField().getText(),
-                    f.getDeveloperField().getText(),
-                    f.getDatePicker().getDate(),
-                    f.getLicenceField().getText(),
-                    Double.parseDouble(f.getSizeField().getText()),
-                    f.getDescField().getText(),
-                    f.getSupportedLanguageBox().getSelectedItem().toString(),
-                    f.getSupportedPluginsBox().isSelected(),
-                    (int) f.getProveedorID().getValue()
-            );
+            if (getModel().get() != null) {
+                IDEForm f = getView().get();
+                IDE i = new IDE(
+                        f.getNameField().getText(),
+                        f.getDeveloperField().getText(),
+                        f.getDatePicker().getDate(),
+                        f.getLicenceField().getText(),
+                        Double.parseDouble(f.getSizeField().getText()),
+                        f.getDescField().getText(),
+                        f.getSupportedLanguageBox().getSelectedItem().toString(),
+                        f.getSupportedPluginsBox().isSelected(),
+                        (int) f.getProveedorID().getValue()
+                );
 
-            try {
-                getModel().get().addIDE(i);
-            } catch (SQLException ex) {
-                ex.printStackTrace();
-            }
-            loadTable();
-        });
-
-        getView().get().getDeleteButton().addActionListener(e -> {
-            int row = getView().get().getTable().getSelectedRow();
-            if (row >= 0) {
-                int id = (int) getView().get().getTable().getValueAt(row, 0);
                 try {
-                    getModel().get().deleteIDE(id);
+                    getModel().get().addIDE(i);
                 } catch (SQLException ex) {
                     ex.printStackTrace();
                 }
@@ -88,10 +78,26 @@ public class IDEController extends Controller<WrappedModel<Application>, Wrapped
             }
         });
 
+        getView().get().getDeleteButton().addActionListener(e -> {
+            if (getModel().get() != null) {
+                int row = getView().get().getTable().getSelectedRow();
+                if (row >= 0) {
+                    int id = (int) getView().get().getTable().getValueAt(row, 0);
+                    try {
+                        getModel().get().deleteIDE(id);
+                    } catch (SQLException ex) {
+                        ex.printStackTrace();
+                    }
+                    loadTable();
+                }
+            }
+        });
+
         TableModel model = getView().get().getTable().getModel();
         model.addTableModelListener(new TableModelListener() {
             @Override
             public void tableChanged(TableModelEvent e) {
+                if(getModel().get() == null) return;
                 if (e.getType() != TableModelEvent.UPDATE) return;
 
                 int row = e.getFirstRow();

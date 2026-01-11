@@ -27,7 +27,6 @@ public class Cliente {
         this.activo = activo;
     }
 
-    // Гетеры
     public int getId() {
         return id;
     }

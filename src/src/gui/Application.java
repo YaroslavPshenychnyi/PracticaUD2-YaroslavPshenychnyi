@@ -1,9 +1,12 @@
 package src.gui;
 
 import src.DB;
+import src.Settings;
 import src.app.*;
 
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -15,38 +18,17 @@ public class Application {
 
     private DB db;
     private Connection connection;
-    private Properties properties;
-
-    private String ip;
-    private String port;
-    private String dbname;
-    private String user;
-    private String password;
 
     public Application() {
-        this.properties = new Properties();
         this.connection = null;
-
-        reloadProperties();
-        connectToDB();
-
-        this.db = new DB(this.connection);
+        this.db = null;
     }
 
-    public void reloadProperties() {
-        try {
-            this.properties.load(new FileInputStream("config.properties"));
-            ip = this.properties.getProperty("ip");
-            port = this.properties.getProperty("port");
-            dbname = this.properties.getProperty("dbname");
-            user = this.properties.getProperty("user");
-            password = this.properties.getProperty("password");
-        } catch (IOException e) {
-            e.printStackTrace();
+
+    public void connectToDB() throws SQLException {
+        if(this.db != null) {
+            this.db = null;
         }
-    }
-
-    public void connectToDB() {
         if (this.connection != null) {
             try {
                 this.connection.close();
@@ -54,16 +36,26 @@ public class Application {
                 e.printStackTrace();
             }
         }
-
-        try {
             this.connection = DriverManager.getConnection(
-                    "jdbc:mysql://" + ip + ":" + port + "/" + dbname,
-                    user,
-                    password
+                    "jdbc:mysql://" + Settings.getIp() + ":" + Settings.getPort() + "/" + Settings.getDbname(),
+                    Settings.getUser(),
+                    Settings.getPassword()
             );
-        } catch (SQLException e) {
-            e.printStackTrace();
+        this.db = new DB(this.connection);
+    }
+
+    public void connectToServer() throws SQLException {
+        if(this.connection != null) {
+            try {
+                this.connection.close();
+            } catch (SQLException e) {}
         }
+
+        if(this.db != null) db = null;
+
+        connection = DriverManager.getConnection("jdbc:mysql://" + Settings.getIp() + ":" + Settings.getPort(),
+                Settings.getUser(), Settings.getPassword());
+        db = new DB(connection);
     }
 
 
@@ -187,5 +179,10 @@ public class Application {
 
     public void deleteDevOpsTool(int id) throws SQLException {
         db.deleteDevopsTool(id);
+    }
+
+
+    public DB getDB() {
+        return db;
     }
 }

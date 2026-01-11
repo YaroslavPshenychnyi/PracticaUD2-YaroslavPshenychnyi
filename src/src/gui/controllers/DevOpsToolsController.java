@@ -27,8 +27,9 @@ public class DevOpsToolsController
     public void loadTable() {
         DefaultTableModel tableModel =
                 (DefaultTableModel) getView().get().getTable().getModel();
-        tableModel.setRowCount(0); // Очистка таблицы
+        tableModel.setRowCount(0);
 
+        if(getModel().get() == null) return;
         try {
             ArrayList<DevOpsTool> tools = getModel().get().getAllDevOpsTools();
             if (tools != null) {
@@ -55,6 +56,7 @@ public class DevOpsToolsController
 
     public void initController() {
         getView().get().getCreateButton().addActionListener(e -> {
+            if(getModel().get() == null) return;
             DevOpsTool d = new DevOpsTool(
                     getView().get().getNameField().getText(),
                     getView().get().getDeveloperField().getText(),
@@ -76,6 +78,7 @@ public class DevOpsToolsController
         });
 
         getView().get().getDeleteButton().addActionListener(e -> {
+            if(getModel().get() == null) return;
             int row = getView().get().getTable().getSelectedRow();
             if (row >= 0) {
                 int id = (int) getView().get().getTable().getValueAt(row, 0);
@@ -92,6 +95,7 @@ public class DevOpsToolsController
         model.addTableModelListener(new TableModelListener() {
             @Override
             public void tableChanged(TableModelEvent e) {
+                if (getModel().get() == null) return;
                 if (e.getType() != TableModelEvent.UPDATE) return;
 
                 int row = e.getFirstRow();

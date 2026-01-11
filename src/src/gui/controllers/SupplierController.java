@@ -29,21 +29,23 @@ public class SupplierController extends Controller<WrappedModel<Application>, Wr
         DefaultTableModel tableModel = (DefaultTableModel) form.getTable().getModel();
         tableModel.setRowCount(0);
 
-        try {
-            ArrayList<Proveedor> proveedores = getModel().get().getAllProveedores();
-            for (Proveedor p : proveedores) {
-                Object[] row = new Object[]{
-                        p.getId(),
-                        p.getNombre(),
-                        p.getPais(),
-                        p.getEmail(),
-                        p.getTelefono(),
-                        p.getFechaRegistro()
-                };
-                tableModel.addRow(row);
+        if (getModel().get() != null) {
+            try {
+                ArrayList<Proveedor> proveedores = getModel().get().getAllProveedores();
+                for (Proveedor p : proveedores) {
+                    Object[] row = new Object[]{
+                            p.getId(),
+                            p.getNombre(),
+                            p.getPais(),
+                            p.getEmail(),
+                            p.getTelefono(),
+                            p.getFechaRegistro()
+                    };
+                    tableModel.addRow(row);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
         }
     }
 
@@ -51,35 +53,38 @@ public class SupplierController extends Controller<WrappedModel<Application>, Wr
         SupplierForm form = getView().get();
 
         form.getCreateButton().addActionListener(e -> {
-            try {
-                String nombre = form.getNombre().getText();
-                String pais = form.getPais().getText();
-                String email = form.getEmail().getText();
-                String telefono = form.getTelefono().getText();
-                LocalDate fechaRegistro = form.getFecha().getDate();
+            if (getModel().get() != null) {
+                try {
+                    String nombre = form.getNombre().getText();
+                    String pais = form.getPais().getText();
+                    String email = form.getEmail().getText();
+                    String telefono = form.getTelefono().getText();
+                    LocalDate fechaRegistro = form.getFecha().getDate();
 
-                Proveedor p = new Proveedor(nombre, pais, email, telefono, fechaRegistro);
+                    Proveedor p = new Proveedor(nombre, pais, email, telefono, fechaRegistro);
 
-                getModel().get().addProveedor(p);
+                    getModel().get().addProveedor(p);
 
-                loadTable();
-            } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(form.getMainPanel(),
-                        "SQL Error:\n" + ex.getMessage(),
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE);
-                ex.printStackTrace();
+                    loadTable();
+                } catch (SQLException ex) {
+                    JOptionPane.showMessageDialog(form.getMainPanel(),
+                            "SQL Error:\n" + ex.getMessage(),
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE);
+                    ex.printStackTrace();
+                }
             }
         });
 
         form.getDeleteButton().addActionListener(e -> {
+            if (getModel().get() == null) return;
             int row = form.getTable().getSelectedRow();
             if (row >= 0) {
                 int id = (int) form.getTable().getValueAt(row, 0);
                 try {
                     getModel().get().deleteProveedor(id);
                     loadTable();
-                    ((MainController)getParent()).refreshTables();
+                    ((MainController) getParent()).refreshTables();
                 } catch (SQLException ex) {
                     JOptionPane.showMessageDialog(form.getMainPanel(),
                             "Supplier deleting error:\n" + ex.getMessage(),

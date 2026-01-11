@@ -30,6 +30,7 @@ public class ClientController extends Controller<WrappedModel<Application>, Wrap
         DefaultTableModel tableModel = (DefaultTableModel) form.getTable().getModel();
         tableModel.setRowCount(0);
 
+        if (getModel().get() == null) return;
         try {
             ArrayList<Cliente> clientes = getModel().get().getAllClientes();
             for (Cliente c : clientes) {
@@ -56,6 +57,7 @@ public class ClientController extends Controller<WrappedModel<Application>, Wrap
         ClientForm form = getView().get();
 
         form.getCreateButton().addActionListener(e -> {
+            if (getModel().get() == null) return;
             try {
                 String nombre = form.getNombre().getText();
                 String email = form.getEmail().getText();
@@ -77,6 +79,7 @@ public class ClientController extends Controller<WrappedModel<Application>, Wrap
         });
 
         form.getDeleteButton().addActionListener(e -> {
+            if (getModel().get() == null) return;
             int row = form.getTable().getSelectedRow();
             if (row >= 0) {
                 int id = (int) form.getTable().getValueAt(row, 0);
@@ -102,6 +105,7 @@ public class ClientController extends Controller<WrappedModel<Application>, Wrap
         model.addTableModelListener(new TableModelListener() {
             @Override
             public void tableChanged(TableModelEvent e) {
+                if (getModel().get() == null) return;
                 if (e.getType() != TableModelEvent.UPDATE) return;
 
                 int row = e.getFirstRow();

@@ -8,6 +8,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
+import java.io.IOException;
 import java.sql.SQLException;
 
 public class MainController extends Controller<WrappedModel<Application>, WrappedView<MainForm>> implements WindowListener {
@@ -17,11 +18,16 @@ public class MainController extends Controller<WrappedModel<Application>, Wrappe
     private DevOpsToolsController dc;
     private ClientController cc;
     private SupplierController sc;
+    private SettingsController scp;
 
-    public MainController() {
+    public MainController(){
         super(null, new WrappedModel<Application>(new Application()),
                 new WrappedView<MainForm>(new MainForm()));
-
+        try {
+            getModel().get().connectToDB();
+        } catch (SQLException ignored) {
+            getModel().set(null);
+        }
         this.getView().get().getWindow().addWindowListener(this);
     }
 
@@ -33,24 +39,28 @@ public class MainController extends Controller<WrappedModel<Application>, Wrappe
         dc = new DevOpsToolsController(this, getModel());
         cc = new ClientController(this, getModel());
         sc = new SupplierController(this, getModel());
+        scp = new SettingsController(this, getModel());
 
         ic.initController();
         frc.initController();
         dc.initController();
         cc.initController();
         sc.initController();
+        scp.initController();
 
         view.getFrameworkContainer().add(frc.getView().get().getMainPanel(), BorderLayout.CENTER);
         view.getIdeContainer().add(ic.getView().get().getMainPanel(), BorderLayout.CENTER);
         view.getDevOpsContainer().add(dc.getView().get().getMainPanel(), BorderLayout.CENTER);
         view.getSuppliersContainer().add(sc.getView().get().getMainPanel(), BorderLayout.CENTER);
         view.getClientsContainer().add(cc.getView().get().getMainPanel(), BorderLayout.CENTER);
+        view.getSettingsContainer().add(scp.getView().get().getMainPanel(), BorderLayout.CENTER);
 
         addChild(ic);
         addChild(frc);
         addChild(dc);
         addChild(sc);
         addChild(cc);
+        addChild(scp);
 
         view.getWindow().setVisible(true);
     }
@@ -59,6 +69,8 @@ public class MainController extends Controller<WrappedModel<Application>, Wrappe
         ic.loadTable();
         frc.loadTable();
         dc.loadTable();
+        sc.loadTable();
+        cc.loadTable();
     }
 
     @Override

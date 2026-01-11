@@ -35,7 +35,6 @@ public class DevOpsToolForm {
                 new Object[]{"ID", "Name", "Developer", "Date", "Licence", "Size", "Description", "Category", "CloudBased", "SupplierID"},
                 0
         ) {
-            //Solo para leer
             @Override
             public boolean isCellEditable(int row, int column) {
                 return column != 0;

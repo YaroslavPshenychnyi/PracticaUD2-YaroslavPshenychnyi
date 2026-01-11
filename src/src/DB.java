@@ -621,6 +621,125 @@ public class DB {
             connection.setAutoCommit(true);
         }
     }
+
+    public void createDatabase(String dbName) throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            throw new SQLException("No connection available to create database");
+        }
+
+        Statement stmt = null;
+        try {
+            stmt = connection.createStatement();
+
+            stmt.executeUpdate(
+                    "CREATE DATABASE IF NOT EXISTS `" + dbName + "` " +
+                            "CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+            );
+
+            stmt.executeUpdate("USE `" + dbName + "`");
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS proveedor (" +
+                            "id INT AUTO_INCREMENT PRIMARY KEY," +
+                            "nombre VARCHAR(100) NOT NULL," +
+                            "pais VARCHAR(50)," +
+                            "email VARCHAR(100)," +
+                            "telefono VARCHAR(30)," +
+                            "fecha_registro DATE" +
+                            ")"
+            );
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS cliente (" +
+                            "id INT AUTO_INCREMENT PRIMARY KEY," +
+                            "nombre VARCHAR(100) NOT NULL," +
+                            "email VARCHAR(100)," +
+                            "tipo ENUM('EMPRESA','INDIVIDUAL')," +
+                            "fecha_alta DATE," +
+                            "activo BOOLEAN" +
+                            ")"
+            );
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS ide (" +
+                            "id INT AUTO_INCREMENT PRIMARY KEY," +
+                            "product_name VARCHAR(100)," +
+                            "developer VARCHAR(100)," +
+                            "launch_date DATE," +
+                            "licence VARCHAR(50)," +
+                            "size_mb DECIMAL(8,2)," +
+                            "description VARCHAR(500)," +
+                            "supported_language ENUM('JAVA','PYTHON','C++','MULTI')," +
+                            "support_plugins BOOLEAN," +
+                            "proveedor_id INT," +
+                            "FOREIGN KEY (proveedor_id) REFERENCES proveedor(id)" +
+                            ")"
+            );
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS framework (" +
+                            "id INT AUTO_INCREMENT PRIMARY KEY," +
+                            "product_name VARCHAR(100)," +
+                            "developer VARCHAR(100)," +
+                            "launch_date DATE," +
+                            "licence VARCHAR(50)," +
+                            "size_mb DECIMAL(8,2)," +
+                            "description VARCHAR(500)," +
+                            "support_language ENUM('JAVA','PYTHON','PHP','MULTI')," +
+                            "current_version VARCHAR(20)," +
+                            "proveedor_id INT," +
+                            "FOREIGN KEY (proveedor_id) REFERENCES proveedor(id)" +
+                            ")"
+            );
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS devops_tool (" +
+                            "id INT AUTO_INCREMENT PRIMARY KEY," +
+                            "product_name VARCHAR(100)," +
+                            "developer VARCHAR(100)," +
+                            "launch_date DATE," +
+                            "licence VARCHAR(50)," +
+                            "size_mb DECIMAL(8,2)," +
+                            "description VARCHAR(500)," +
+                            "categoria ENUM('CI/CD','MONITORING','AUTOMATION')," +
+                            "cloud_based BOOLEAN," +
+                            "proveedor_id INT," +
+                            "FOREIGN KEY (proveedor_id) REFERENCES proveedor(id)" +
+                            ")"
+            );
+
+            stmt.executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS cliente_producto (" +
+                            "id INT AUTO_INCREMENT PRIMARY KEY," +
+                            "cliente_id INT NOT NULL," +
+                            "tipo_producto ENUM('IDE','FRAMEWORK','DEVOPS') NOT NULL," +
+                            "producto_id INT NOT NULL," +
+                            "fecha_compra DATE," +
+                            "precio DECIMAL(8,2)," +
+                            "FOREIGN KEY (cliente_id) REFERENCES cliente(id)" +
+                            ")"
+            );
+
+        } finally {
+            if (stmt != null) {
+                stmt.close();
+            }
+        }
+    }
+
+    public void deleteDatabase(String dbName) throws SQLException {
+        if (connection == null || connection.isClosed()) {
+            throw new SQLException("No connection available to delete database");
+        }
+
+        String sql = "DROP DATABASE IF EXISTS `" + dbName + "`";
+
+        try (Statement stmt = connection.createStatement()) {
+            stmt.executeUpdate(sql);
+        }
+    }
+
+
 }
 
 
