@@ -38,7 +38,7 @@ public class DevOpsToolForm {
             //Solo para leer
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false;
+                return column != 0;
             }
         });
 

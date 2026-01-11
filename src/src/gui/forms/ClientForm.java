@@ -24,8 +24,10 @@ public class ClientForm {
         ) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false; // делаем все ячейки не редактируемыми
+                return column != 0;
             }
+
+
         });
 
         table.setPreferredScrollableViewportSize(new Dimension(600, 200));

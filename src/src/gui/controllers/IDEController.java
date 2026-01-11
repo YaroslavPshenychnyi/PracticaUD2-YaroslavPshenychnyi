@@ -7,13 +7,18 @@ import src.gui.WrappedModel;
 import src.gui.WrappedView;
 import src.gui.forms.IDEForm;
 
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class IDEController extends Controller<WrappedModel<Application>, WrappedView<IDEForm>> {
 
-    public IDEController(MainController parent ,WrappedModel<Application> model) {
+    public IDEController(MainController parent, WrappedModel<Application> model) {
         super(parent, model, new WrappedView<>(new IDEForm()));
         loadTable();
     }
@@ -80,6 +85,60 @@ public class IDEController extends Controller<WrappedModel<Application>, Wrapped
                     ex.printStackTrace();
                 }
                 loadTable();
+            }
+        });
+
+        TableModel model = getView().get().getTable().getModel();
+        model.addTableModelListener(new TableModelListener() {
+            @Override
+            public void tableChanged(TableModelEvent e) {
+                if (e.getType() != TableModelEvent.UPDATE) return;
+
+                int row = e.getFirstRow();
+                int column = e.getColumn();
+
+                if (row < 0 || column < 0) return;
+
+                int id = (int) model.getValueAt(row, 0);
+                try {
+                    IDE ide = getModel().get().getIDEById(id);
+
+                    Object value = model.getValueAt(row, column);
+                    switch (column) {
+                        case 1:
+                            ide.setProductName((String) value);
+                            break;
+                        case 2:
+                            ide.setDeveloper((String) value);
+                            break;
+                        case 3:
+                            ide.setLaunchDate(LocalDate.parse(model.getValueAt(row, column).toString()));
+                            break;
+                        case 4:
+                            ide.setLicence((String) value);
+                            break;
+                        case 5:
+                            ide.setSizeMB(Double.parseDouble(model.getValueAt(row, column).toString()));
+                            break;
+                        case 6:
+                            ide.setDescription((String) value);
+                            break;
+                        case 7:
+                            ide.setSupportedLanguage((String) value);
+                            break;
+                        case 8:
+                            ide.setSupportPlugins((Boolean) model.getValueAt(row, column));
+                            break;
+                        case 9:
+                            ide.setProveedorId(Integer.parseInt(model.getValueAt(row, column).toString()));
+                            break;
+                    }
+
+                    getModel().get().updateIDE(ide);
+
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
             }
         });
 

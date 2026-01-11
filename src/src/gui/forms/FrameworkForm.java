@@ -32,10 +32,9 @@ public class FrameworkForm {
                 new Object[]{"ID", "Name", "Developer", "Date", "Licence", "Size", "Description", "SupportedLanguage", "CurrentVersion", "SupplierID"},
                 0
         ) {
-            //Solo para leer
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false;
+                return column != 0;
             }
         });
 

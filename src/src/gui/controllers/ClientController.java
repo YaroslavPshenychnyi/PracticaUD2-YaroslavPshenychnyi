@@ -9,9 +9,13 @@ import src.gui.forms.ClientForm;
 import src.gui.forms.SupplierForm;
 
 import javax.swing.*;
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class ClientController extends Controller<WrappedModel<Application>, WrappedView<ClientForm>> {
@@ -91,6 +95,47 @@ public class ClientController extends Controller<WrappedModel<Application>, Wrap
                         "Choose client for delete",
                         "Warning",
                         JOptionPane.WARNING_MESSAGE);
+            }
+        });
+
+        TableModel model = getView().get().getTable().getModel();
+        model.addTableModelListener(new TableModelListener() {
+            @Override
+            public void tableChanged(TableModelEvent e) {
+                if (e.getType() != TableModelEvent.UPDATE) return;
+
+                int row = e.getFirstRow();
+                int column = e.getColumn();
+
+                if (row < 0 || column < 0) return;
+
+                int id = (int) model.getValueAt(row, 0);
+                try {
+                    Cliente client = getModel().get().getClienteById(id);
+
+                    Object value = model.getValueAt(row, column);
+                    switch (column) {
+                        case 1:
+                            client.setNombre((String) value);
+                            break;
+                        case 2:
+                            client.setEmail((String) value);
+                            break;
+                        case 3:
+                            client.setTipo((String) value);
+                            break;
+                        case 4:
+                            client.setFechaAlta(LocalDate.parse(model.getValueAt(row, column).toString()));
+                            break;
+                        case 5:
+                            client.setActivo((Boolean) model.getValueAt(row, column));
+                            break;
+                    }
+
+                    getModel().get().updateCliente(client);
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
             }
         });
     }

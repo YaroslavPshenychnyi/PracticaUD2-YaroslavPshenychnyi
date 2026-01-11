@@ -32,10 +32,17 @@ public class IDEForm {
                 new Object[]{"ID", "Name", "Developer", "Date", "Licence", "Size", "Description", "SupportedLanguage", "SupportPlugins", "SupplierID"},
                 0
         ) {
-            //Solo para leer
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false;
+                return column != 0;
+            }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                if (columnIndex == 8) return Boolean.class;
+                if (columnIndex == 5) return Double.class;
+                if (columnIndex == 0 || columnIndex == 9) return Integer.class;
+                return String.class;
             }
         });
 

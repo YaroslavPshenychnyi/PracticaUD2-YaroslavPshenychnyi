@@ -7,8 +7,13 @@ import src.gui.WrappedModel;
 import src.gui.WrappedView;
 import src.gui.forms.DevOpsToolForm;
 
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class DevOpsToolsController
@@ -80,6 +85,59 @@ public class DevOpsToolsController
                     ex.printStackTrace();
                 }
                 loadTable();
+            }
+        });
+
+        TableModel model = getView().get().getTable().getModel();
+        model.addTableModelListener(new TableModelListener() {
+            @Override
+            public void tableChanged(TableModelEvent e) {
+                if (e.getType() != TableModelEvent.UPDATE) return;
+
+                int row = e.getFirstRow();
+                int column = e.getColumn();
+
+                if (row < 0 || column < 0) return;
+
+                int id = (int) model.getValueAt(row, 0);
+                try {
+                    DevOpsTool tool = getModel().get().getDevOpsToolById(id);
+
+                    Object value = model.getValueAt(row, column);
+                    switch (column) {
+                        case 1:
+                            tool.setProductName((String) value);
+                            break;
+                        case 2:
+                            tool.setDeveloper((String) value);
+                            break;
+                        case 3:
+                            tool.setLaunchDate(LocalDate.parse(model.getValueAt(row, column).toString()));
+                            break;
+                        case 4:
+                            tool.setLicence((String) value);
+                            break;
+                        case 5:
+                            tool.setSizeMB(Double.parseDouble(model.getValueAt(row, column).toString()));
+                            break;
+                        case 6:
+                            tool.setDescription((String) value);
+                            break;
+                        case 7:
+                            tool.setCategoria((String) value);
+                            break;
+                        case 8:
+                            tool.setCloudBased((Boolean) model.getValueAt(row, column));
+                            break;
+                        case 9:
+                            tool.setProveedorId(Integer.parseInt(model.getValueAt(row, column).toString()));
+                            break;
+                    }
+
+                    getModel().get().updateDevOpsTool(tool);
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                }
             }
         });
     }

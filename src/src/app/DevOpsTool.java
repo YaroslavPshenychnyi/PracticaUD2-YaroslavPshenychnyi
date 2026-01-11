@@ -54,6 +54,7 @@ public class DevOpsTool extends SoftwareProduct {
         this.categoria = categoria;
     }
 
+
     public boolean isCloudBased() {
         return cloudBased;
     }

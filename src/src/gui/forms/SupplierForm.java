@@ -23,7 +23,7 @@ public class SupplierForm {
         ) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false; // ячейки нельзя редактировать
+                return column != 0;
             }
         });
 

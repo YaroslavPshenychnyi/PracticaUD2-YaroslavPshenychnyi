@@ -14,7 +14,7 @@ public class IDE extends SoftwareProduct {
     private boolean supportPlugins;
 
     public IDE(Element node) throws ParserConfigurationException, IOException, SAXException {
-        super((Element)node.getFirstChild());
+        super((Element) node.getFirstChild());
         NodeList nodeList = node.getChildNodes();
         supportedLanguage = nodeList.item(1).getTextContent();
         supportPlugins = Boolean.parseBoolean(nodeList.item(2).getTextContent());
@@ -37,7 +37,7 @@ public class IDE extends SoftwareProduct {
         Element superElement = super.serialize(document);
         Element ideElement = document.createElement("IDE");
         ideElement.appendChild(superElement);
-        
+
         Element supportedLanguage = document.createElement("SupportedLanguage");
         supportedLanguage.appendChild(document.createTextNode(this.supportedLanguage));
         ideElement.appendChild(supportedLanguage);
@@ -45,12 +45,20 @@ public class IDE extends SoftwareProduct {
         Element supportPlugins = document.createElement("SupportPlugins");
         supportPlugins.appendChild(document.createTextNode(this.supportPlugins ? "True" : "False"));
         ideElement.appendChild(supportPlugins);
-        
+
         return ideElement;
     }
 
     public String getSupportedLanguage() {
         return supportedLanguage;
+    }
+
+    public void setSupportedLanguage(String supportedLanguage) {
+        this.supportedLanguage = supportedLanguage;
+    }
+
+    public void setSupportPlugins(boolean supportPlugins) {
+        this.supportPlugins = supportPlugins;
     }
 
     public boolean isSupportPlugins() {

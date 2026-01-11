@@ -55,6 +55,14 @@ public class Framework extends SoftwareProduct {
         return currentVersion;
     }
 
+    public void setSupportLanguage(String supportLanguage) {
+        this.supportLanguage = supportLanguage;
+    }
+
+    public void setCurrentVersion(String currentVersion) {
+        this.currentVersion = currentVersion;
+    }
+
     @Override
     public String toString() {
         return "Framework{" +
