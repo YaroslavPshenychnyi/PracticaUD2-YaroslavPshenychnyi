@@ -1,4 +1,4 @@
-package src.products;
+package src.app;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -12,8 +12,14 @@ public class Framework extends SoftwareProduct {
     private String supportLanguage;
     private String currentVersion;
 
-    public Framework(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String supportLanguage, String currentVersion) {
-        super(productName, developer, launchDate, licence, sizeMB, description);
+    public Framework(int id, String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String supportLanguage, String currentVersion, int proveedorId) {
+        super(id, productName, developer, launchDate, licence, sizeMB, description, proveedorId);
+        this.supportLanguage = supportLanguage;
+        this.currentVersion = currentVersion;
+    }
+
+    public Framework(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String supportLanguage, String currentVersion, int proveedorId) {
+        super(productName, developer, launchDate, licence, sizeMB, description, proveedorId);
         this.supportLanguage = supportLanguage;
         this.currentVersion = currentVersion;
     }
@@ -39,6 +45,14 @@ public class Framework extends SoftwareProduct {
         frameworkElement.appendChild(currentVersionElement);
 
         return frameworkElement;
+    }
+
+    public String getSupportLanguage() {
+        return supportLanguage;
+    }
+
+    public String getCurrentVersion() {
+        return currentVersion;
     }
 
     @Override

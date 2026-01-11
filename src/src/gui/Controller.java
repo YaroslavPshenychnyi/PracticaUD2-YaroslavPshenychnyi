@@ -12,10 +12,10 @@ public abstract class Controller<M extends Model, V extends View> {
     private Controller<?, ?> parent;
     private final List<Controller<?, ?>> childs;
 
-    public Controller(M model, V view) {
+    public Controller(Controller<?,?> parent, M model, V view) {
         this.model = model;
         this.view = view;
-        this.parent = null;
+        this.parent = parent;
         this.childs = new ArrayList<>();
     }
 

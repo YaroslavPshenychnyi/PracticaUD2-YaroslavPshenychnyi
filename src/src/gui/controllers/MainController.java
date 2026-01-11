@@ -3,31 +3,42 @@ package src.gui.controllers;
 import src.Util;
 import src.gui.*;
 import src.gui.forms.MainForm;
-import src.gui.models.MainModel;
-import src.gui.views.MainView;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
-import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class MainController extends Controller<MainModel, WrappedView<MainForm>> implements WindowListener {
-
-    private Connection connection;
+public class MainController extends Controller<WrappedModel<Application>, WrappedView<MainForm>> implements WindowListener {
 
     public MainController() {
-        super(new MainModel(), new WrappedView<MainForm>(new MainForm()));
-
-        try {
-            connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/software_db","root","");
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+        super(null, new WrappedModel<Application>(new Application()),
+                new WrappedView<MainForm>(new MainForm()));
 
         this.getView().get().getWindow().addWindowListener(this);
+    }
 
+    public void initController() {
+        MainForm view = getView().get();
+
+        IDEController ic = new IDEController(this, getModel());
+        FrameworkController frc = new FrameworkController(this, getModel());
+        DevOpsToolsController dc = new DevOpsToolsController(this, getModel());
+
+        ic.initController();
+        frc.initController();
+        dc.initController();
+
+        view.getFrameworkContainer().add(frc.getView().get().getMainPanel(), BorderLayout.CENTER);
+        view.getIdeContainer().add(ic.getView().get().getMainPanel(), BorderLayout.CENTER);
+        view.getDevOpsContainer().add(dc.getView().get().getMainPanel(), BorderLayout.CENTER);
+
+        addChild(ic);
+        addChild(frc);
+        addChild(dc);
+
+        view.getWindow().setVisible(true);
     }
 
     @Override
@@ -39,11 +50,6 @@ public class MainController extends Controller<MainModel, WrappedView<MainForm>>
     public void windowClosing(WindowEvent e) {
         int resp = Util.mensajeConfirmacion("¿Desea cerrar la ventana?", "Salir");
         if (resp == JOptionPane.OK_OPTION) {
-            try {
-                connection.close();
-            } catch (SQLException ex) {
-
-            }
             System.exit(0);
         }
     }

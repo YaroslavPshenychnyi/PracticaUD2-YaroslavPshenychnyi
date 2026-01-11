@@ -29,8 +29,8 @@ public class IDEForm {
     private JButton exportButton;
     private JButton deleteButton;
 
-    // ===== JTable (not in .form, created manually) =====
     private JTable table;
+    private JSpinner proveedorID;
 
     public IDEForm() {
         table.setModel(new DefaultTableModel(
@@ -68,6 +68,14 @@ public class IDEForm {
 
     public JRadioButton getDevOpsRadioButton() {
         return devOpsRadioButton;
+    }
+
+    public JSpinner getProveedorID() {
+        return proveedorID;
+    }
+
+    public JPanel getMainPanel() {
+        return mainPanel;
     }
 
     public JTextField getNameField() {

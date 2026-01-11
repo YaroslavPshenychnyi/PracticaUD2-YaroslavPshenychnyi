@@ -1,4 +1,4 @@
-package src.products;
+package src.app;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -20,8 +20,14 @@ public class IDE extends SoftwareProduct {
         supportPlugins = Boolean.parseBoolean(nodeList.item(2).getTextContent());
     }
 
-    public IDE(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String supportedlanguage, boolean supportPlugins) {
-        super(productName, developer, launchDate, licence, sizeMB, description);
+    public IDE(int id, String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String supportedlanguage, boolean supportPlugins, int proveedorId) {
+        super(id, productName, developer, launchDate, licence, sizeMB, description, proveedorId);
+        this.supportedLanguage = supportedlanguage;
+        this.supportPlugins = supportPlugins;
+    }
+
+    public IDE(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String supportedlanguage, boolean supportPlugins, int proveedorId) {
+        super(productName, developer, launchDate, licence, sizeMB, description, proveedorId);
         this.supportedLanguage = supportedlanguage;
         this.supportPlugins = supportPlugins;
     }
@@ -41,6 +47,14 @@ public class IDE extends SoftwareProduct {
         ideElement.appendChild(supportPlugins);
         
         return ideElement;
+    }
+
+    public String getSupportedLanguage() {
+        return supportedLanguage;
+    }
+
+    public boolean isSupportPlugins() {
+        return supportPlugins;
     }
 
     @Override

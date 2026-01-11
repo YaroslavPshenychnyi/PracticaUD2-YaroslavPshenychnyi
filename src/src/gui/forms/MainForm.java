@@ -8,6 +8,13 @@ public class MainForm {
     private JPanel productsPanel;
     private JPanel clientsPanel;
     private JPanel suppliersPanel;
+    private JTabbedPane tabbedPane1;
+    private JPanel IDEPanel;
+    private JPanel frameworkPanel;
+    private JPanel devOpsPanel;
+    private JPanel ideContainer;
+    private JPanel frameworkContainer;
+    private JPanel devOpsContainer;
 
     private JFrame window;
 
@@ -16,7 +23,18 @@ public class MainForm {
         window.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         window.add(mainPanel);
         window.setSize(800, 600);
-        window.setVisible(true);
+    }
+
+    public JPanel getIdeContainer() {
+        return ideContainer;
+    }
+
+    public JPanel getFrameworkContainer() {
+        return frameworkContainer;
+    }
+
+    public JPanel getDevOpsContainer() {
+        return devOpsContainer;
     }
 
     public JFrame getWindow() {

@@ -8,7 +8,7 @@
     <rowspec value="center:max(d;4px):noGrow"/>
     <colspec value="fill:d:grow"/>
     <constraints>
-      <xy x="20" y="20" width="500" height="521"/>
+      <xy x="20" y="20" width="500" height="523"/>
     </constraints>
     <properties/>
     <border type="none"/>
@@ -69,6 +69,8 @@
       </grid>
       <grid id="9949c" default-binding="true" layout-manager="FormLayout">
         <rowspec value="center:d:noGrow"/>
+        <rowspec value="top:3dlu:noGrow"/>
+        <rowspec value="center:max(d;4px):noGrow"/>
         <rowspec value="top:3dlu:noGrow"/>
         <rowspec value="center:max(d;4px):noGrow"/>
         <rowspec value="top:3dlu:noGrow"/>
@@ -242,6 +244,22 @@
               </model>
             </properties>
           </component>
+          <component id="d5390" class="javax.swing.JLabel">
+            <constraints>
+              <grid row="16" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+              <forms/>
+            </constraints>
+            <properties>
+              <text value="Proveedor id"/>
+            </properties>
+          </component>
+          <component id="60f70" class="javax.swing.JSpinner" binding="proveedorID">
+            <constraints>
+              <grid row="16" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
+              <forms defaultalign-horz="false"/>
+            </constraints>
+            <properties/>
+          </component>
         </children>
       </grid>
       <grid id="e1b0d" layout-manager="FormLayout">
@@ -318,7 +336,7 @@
             <properties/>
             <border type="none"/>
             <children>
-              <component id="12547" class="javax.swing.JTable" binding="table">
+              <component id="e5f50" class="javax.swing.JTable" binding="table">
                 <constraints/>
                 <properties/>
               </component>

@@ -1,13 +1,11 @@
 package src.gui.forms;
 
 import com.github.lgooddatepicker.components.DatePicker;
-import src.products.SoftwareProduct;
+import src.app.SoftwareProduct;
 
 import javax.swing.*;
 
 public class DevOpsToolForm {
-
-    private JPanel mainPanel;
 
     private JRadioButton ideRadioButton;
     private JRadioButton frameworkRadioButton;
@@ -29,16 +27,25 @@ public class DevOpsToolForm {
     private JButton deleteButton;
 
     private JTable table;
-    private JList<SoftwareProduct> list1;
+    private JSpinner proveedorID;
+    private JPanel mainPanel;
 
     public DevOpsToolForm() {
         devOpsRadioButton.setSelected(true);
-        list1.setModel(new DefaultListModel<>());
     }
 
     public JTable getTable() {
         return table;
     }
+
+    public JSpinner getProveedorID() {
+        return proveedorID;
+    }
+
+    public JPanel getMainPanel() {
+        return mainPanel;
+    }
+
 
     public JButton getCreateButton() {
         return createButton;
@@ -80,9 +87,6 @@ public class DevOpsToolForm {
         return cloudBasedBox;
     }
 
-    public JList<SoftwareProduct> getList1() {
-        return list1;
-    }
 
     public JRadioButton getIdeRadioButton() {
         return ideRadioButton;

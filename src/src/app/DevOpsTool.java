@@ -1,4 +1,4 @@
-package src.products;
+package src.app;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -12,8 +12,14 @@ public class DevOpsTool extends SoftwareProduct {
     private String categoria;
     private boolean cloudBased;
 
-    public DevOpsTool(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String categoria, boolean cloudBased) {
-        super(productName, developer, launchDate, licence, sizeMB, description);
+    public DevOpsTool(int id, String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String categoria, boolean cloudBased, int proveedorId) {
+        super(id, productName, developer, launchDate, licence, sizeMB, description, proveedorId);
+        this.categoria = categoria;
+        this.cloudBased = cloudBased;
+    }
+
+    public DevOpsTool(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, String categoria, boolean cloudBased, int proveedorId) {
+        super(productName, developer, launchDate, licence, sizeMB, description, proveedorId);
         this.categoria = categoria;
         this.cloudBased = cloudBased;
     }

@@ -1,4 +1,4 @@
-package src.products;
+package src.app;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.time.LocalDate;
 
 public abstract class SoftwareProduct {
+    private int id;
+    private int proveedorId;
     private String productName;
     private String developer;
     private LocalDate launchDate;
@@ -17,7 +19,19 @@ public abstract class SoftwareProduct {
     private double sizeMB;
     private String description;
 
-    public SoftwareProduct(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description) {
+    public SoftwareProduct(int id, String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, int proveedorId) {
+        this.id = id;
+        this.proveedorId = proveedorId;
+        this.productName = productName;
+        this.developer = developer;
+        this.launchDate = launchDate;
+        this.licence = licence;
+        this.sizeMB = sizeMB;
+        this.description = description;
+    }
+
+    public SoftwareProduct(String productName, String developer, LocalDate launchDate, String licence, double sizeMB, String description, int proveedorId) {
+        this.proveedorId = proveedorId;
         this.productName = productName;
         this.developer = developer;
         this.launchDate = launchDate;
@@ -112,6 +126,22 @@ public abstract class SoftwareProduct {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getProveedorId() {
+        return proveedorId;
+    }
+
+    public void setProveedorId(int proveedorId) {
+        this.proveedorId = proveedorId;
     }
 
     @Override
